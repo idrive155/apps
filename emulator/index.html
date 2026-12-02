@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iDrive155 · ID7 Emulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/emu.css" />
+  <link rel="icon" type="image/png" href="../design/icons/emulator.png" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">iDrive155</div>
+    <span style="color: var(--text-dim); font-size: 13px;">ID7 Emulator</span>
+    <div class="spacer"></div>
+    <span class="chip" id="chip-lock">LOCKED</span>
+    <button type="button" id="btn-unlock" class="primary">Unlock / Open</button>
+    <button type="button" id="btn-lock" class="danger">Lock / Close</button>
+  </header>
+
+  <main class="workspace">
+    <section class="glass-card">
+      <div class="panel-title">Head unit · 1600×520 · softkeys · rotary</div>
+      <div class="hmi-wrap">
+        <div class="app-list" id="app-list" aria-label="Apps"></div>
+        <div class="bezel off" id="bezel">
+          <canvas id="screen" width="1600" height="520"></canvas>
+          <div class="softkeys" id="softkeys"></div>
+        </div>
+        <div class="controls-row">
+          <div class="rotary" id="rotary" title="Drag to turn · click to press · scroll wheel">
+            <div class="mark"></div>
+          </div>
+          <p class="hint">
+            Tekerő: húzd körbe vagy görgő.<br />
+            Kattintás = OK. Érintés a képernyőn.<br />
+            Billentyű: ← → Enter · U unlock · L lock
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-stack">
+      <section class="glass-card">
+        <div class="panel-title">Exterior · lamp preview</div>
+        <canvas id="car" width="640" height="280"></canvas>
+      </section>
+      <section class="glass-card">
+        <div class="panel-title">Dummy chassis</div>
+        <div class="sliders">
+          <label>
+            Speed
+            <input id="speed" type="range" min="0" max="180" value="0" />
+            <output id="speed-out">0 km/h</output>
+          </label>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

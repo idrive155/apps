@@ -1,14 +1,14 @@
 {
   "name": "idrive155-apps",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "BMW MGU apps for iDrive 7 / iDrive 8 (MGU Store source)",
   "license": "GPL-3.0-or-later",
   "private": true,
   "scripts": {
     "build": "python3 tools/build_apps.py",
+    "emu": "node tools/serve_emulator.js",
+    "emulator": "node tools/serve_emulator.js",
     "bundle": "python3 tools/bundle_core.py --web",
-    "demo": "node tools/local_demo.js",
-    "demo:long": "node tools/local_demo.js --seconds 90",
     "preview": "node tools/serve_preview.js"
   },
   "repository": {

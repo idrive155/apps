@@ -103,13 +103,25 @@ def pack_app(app_dir, out_dir):
 
         for name in os.listdir(app_dir):
             src = os.path.join(app_dir, name)
-            if not os.path.isfile(src):
-                continue
             if name in ('app.json', 'icon.png', 'README.md') or name.startswith('.'):
                 continue
-            if name.endswith('.js') or name == 'LICENSE':
+            if os.path.isfile(src) and (name.endswith('.js') or name == 'LICENSE'):
                 dest_name = 'app.js' if name == 'main.js' else name
                 shutil.copy2(src, os.path.join(js, dest_name))
+            elif os.path.isdir(src) and name in ('design',):
+                dest = os.path.join(js, name)
+                if os.path.isdir(dest):
+                    shutil.rmtree(dest)
+                shutil.copytree(src, dest, ignore=shutil.ignore_patterns('icons', '*.png', '*.jpg'))
+
+        # shared Liquid Glass tokens/helpers for every app
+        shared_design = os.path.join(ROOT, 'design')
+        if os.path.isdir(shared_design):
+            dest = os.path.join(js, 'design')
+            os.makedirs(dest, exist_ok=True)
+            for fn in os.listdir(shared_design):
+                if fn.endswith('.js') or fn.endswith('.json'):
+                    shutil.copy2(os.path.join(shared_design, fn), os.path.join(dest, fn))
 
         spec = {
             'id': app_id,

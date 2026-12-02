@@ -1,0 +1,41 @@
+{
+  "id": "idrive155_arrive",
+  "title": "IDRIVE155 Arrive",
+  "titleHu": "IDRIVE155 Arrive",
+  "description": "Build custom Unlock and Lock lamp sequences: pick lights, fade or on/off, and duration per step. Parked only.",
+  "descriptionHu": "Egyedi Unlock és Lock lámpa-szekvenciák: világítás, fade vagy fel/le, másodperc lépésenként. Csak álló autón.",
+  "version": "0.2.0",
+  "vendor": "idrive155",
+  "author": "idrive155",
+  "loggingId": "I15A",
+  "iconGlyph": "AR",
+  "mguHmi": ["ID7", "ID8"],
+  "mguInternet": false,
+  "requires": {},
+  "coreEntry": null,
+  "signals": {
+    "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+      "_instances": "SystemFunctionsInternalTasuInst1",
+      "_methods": ["sendTasuRequest"],
+      "_broadcasts": ["sendTasuResponse"]
+    },
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs"
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Arrive",
+      "chrome": false,
+      "buttons": [
+        ["BTN_MODE", "Unlock/Lock"],
+        ["BTN_ADD", "Hozzáad"],
+        ["BTN_PLAY", "Play"],
+        ["BTN_DEL", "Töröl"]
+      ]
+    }
+  ],
+  "settings": []
+}
