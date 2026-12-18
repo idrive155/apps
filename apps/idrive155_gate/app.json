@@ -1,0 +1,32 @@
+{
+  "id": "idrive155_gate",
+  "title": "IDRIVE155 Gate",
+  "titleHu": "IDRIVE155 Gate",
+  "description": "Open a Shelly-wired gate via Shelly Cloud (same API as HQ-manager) or optional LAN. One ON pulse; user enters their own cloud credentials.",
+  "descriptionHu": "Shelly kapu nyitás Shelly Cloudon (ugyanaz az API, mint a HQ-manager) vagy opcionális LAN. Egy ON impulzus; mindenki a saját cloud adatait írja be.",
+  "version": "0.2.1",
+  "vendor": "idrive155",
+  "author": "idrive155",
+  "loggingId": "I15G",
+  "iconGlyph": "GT",
+  "mguHmi": ["ID7", "ID8"],
+  "mguInternet": true,
+  "requires": {},
+  "coreEntry": null,
+  "signals": {},
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Gate",
+      "chrome": false,
+      "buttons": [
+        ["BTN_OPEN", "Nyitás"],
+        ["BTN_CFG", "Beállít"],
+        ["BTN_TEST", "Teszt"],
+        ["BTN_SAVE", "Mentés"]
+      ]
+    }
+  ],
+  "settings": []
+}

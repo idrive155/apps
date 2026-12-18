@@ -16,6 +16,7 @@ Multi-app source: every folder under [`apps/`](apps/) with an `app.json` is publ
 |---|---|---|
 | `idrive155_arrive` | **Arrive** — welcome / unlock lamp sequence | [`apps/idrive155_arrive`](apps/idrive155_arrive) |
 | `idrive155_lights` | Lights — parked exterior lamp controls | [`apps/idrive155_lights`](apps/idrive155_lights) |
+| `idrive155_gate` | **Gate** — Shelly Cloud gate opener (optional LAN) | [`apps/idrive155_gate`](apps/idrive155_gate) |
 | `idrive155_tiktok` | TikTok feed (experimental) | [`apps/idrive155_tiktok`](apps/idrive155_tiktok) |
 
 ## Design · Liquid Glass
